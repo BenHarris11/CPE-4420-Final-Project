@@ -10,6 +10,7 @@ Use a Linux Raspberry Pi with a C++17 compiler, GNU Make, pkg-config, OpenCV 4 d
 
 ```sh
 make
+gzip -dk results/frame.ppm.gz
 ./sobel verify results/frame.ppm
 python3 experiment.py measure "/path/to/course/Video.mp4" results_repeat
 python3 experiment.py video results_repeat
@@ -27,3 +28,4 @@ The benchmark takes the original 4K 60 FPS course movie. The stored sample frame
 | [Raw logs](results/raw-benchmark-logs.tar.gz) | Original timing and perf command files, outputs, thermal readings, compiler diagnostics, and the sustained run. Extract from the repository root to restore their original paths. |
 
 The sampled video frame and its derived edge images come from [Big Buck Bunny, Sunflower version](https://bbb3d.renderfarming.net/), credited to the Blender Foundation and Janus B. Kristensen. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
