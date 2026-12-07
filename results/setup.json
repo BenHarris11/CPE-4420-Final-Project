@@ -1,0 +1,19 @@
+{
+  "video": "/home/ben/CPE4420/Video.mp4",
+  "video_sha256": "35db9a007021f1b0066993e1d2c4448c83a8b279f799c97d33cbba73980a8a36",
+  "frame_index": 3600,
+  "binary_sha256": "687cb8aea8ebe3a60cae638595d3351bbd61bc69f74ebacbaf799d99817471ea",
+  "repeats": 5,
+  "kernel": "6.18.50+rpt-rpi-v8",
+  "model": "Raspberry Pi 4 Model B Rev 1.5",
+  "governor": "ondemand",
+  "initial_thermal": {
+    "unix_s": 1796305955.2699404,
+    "temp_c": 49.173,
+    "flags": 0
+  },
+  "build": "Compiler 14.2.0\nOpenCV 4.10.0\nFlags -O3 -std=c++17 -Wall -Wextra -Wpedantic -pthread",
+  "frame_sha256": "5289d2714a5cecec38de2695deaea33b757a1d83f208ebbb601c84b024d89187",
+  "iterations": 311,
+  "checksum": "13435703048717757824"
+}

@@ -1,9 +1,8 @@
 # Raspberry Pi 4 measurements
 
-- [Timing summary](summary.csv) and [all 65 timing trials](timings.csv)
-- [Performance counters](counters.csv) and [306 correctness comparisons](correctness.csv)
-- [Sustained video result](video-result.json) and [benchmark setup](setup.json)
-- [Exact input frame](frame.ppm), [color preview](source.jpg), [reference edges](reference.png), and [rolling edges](selected.png)
-- [Raw benchmark logs](raw-benchmark-logs.tar.gz) with original commands, stdout, stderr, thermal readings, and compiler diagnostics
+- [Summary](summary.csv) and [all 65 trials](timings.csv) include the fixed-frame median, range, speedup, and per-run measurements.
+- [Performance counters](counters.csv) point to their matching raw files using the `raw_prefix` column.
+- [Correctness results](correctness.csv) contain 306 comparisons with zero differing pixels. See the [color input](source.jpg), [reference edges](reference.png), and [selected rolling output](selected.png).
+- [Video result](video-result.json) records the five-minute 4K run. [Setup](setup.json) identifies the build, source video, and [exact sample frame](frame.ppm.gz).
+- [Raw benchmark logs](raw-benchmark-logs.tar.gz) preserve the commands, stdout, stderr, thermal data, compiler diagnostics, and sustained video run. Run `tar -xzf results/raw-benchmark-logs.tar.gz` from the repository root to restore the original paths.
 
-Extract the raw logs from the repository root with `tar -xzf results/raw-benchmark-logs.tar.gz`. The `raw_prefix` column in counters.csv identifies the matching raw files.

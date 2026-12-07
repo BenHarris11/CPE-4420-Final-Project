@@ -1,0 +1,105 @@
+version,threads,event,reported_event,raw_prefix,value,unit,per_frame,status
+reference,1,cycles:u,cycles:u,perf_reference_1_cycles,22754377443.0,count,73165200.78135048,ok
+reference,1,instructions:u,instructions:u,perf_reference_1_instructions,47907206959.0,count,154042466.10610932,ok
+reference,1,cache-references:u,cache-references:u,perf_reference_1_cache-references,14918473604.0,count,47969368.501607716,ok
+reference,1,cache-misses:u,cache-misses:u,perf_reference_1_cache-misses,64880972.0,count,208620.48874598072,ok
+reference,1,task-clock,task-clock:u,perf_reference_1_task-clock,12822695513.0,unlabeled perf units,41230532.19614148,ok
+reference,1,context-switches,context-switches:u,perf_reference_1_context-switches,0.0,count,0.0,ok
+reference,1,cpu-migrations,cpu-migrations:u,perf_reference_1_cpu-migrations,0.0,count,0.0,ok
+reference,1,page-faults,page-faults:u,perf_reference_1_page-faults,15823.0,count,50.87781350482315,ok
+spawn,1,cycles:u,cycles:u,perf_spawn_1_cycles,22794001241.0,count,73292608.49196142,ok
+spawn,1,instructions:u,instructions:u,perf_spawn_1_instructions,47910655802.0,count,154053555.63344052,ok
+spawn,1,cache-references:u,cache-references:u,perf_spawn_1_cache-references,14919562643.0,count,47972870.23472669,ok
+spawn,1,cache-misses:u,cache-misses:u,perf_spawn_1_cache-misses,65867951.0,count,211794.0546623794,ok
+spawn,1,task-clock,task-clock:u,perf_spawn_1_task-clock,13004221573.0,unlabeled perf units,41814217.27652733,ok
+spawn,1,context-switches,context-switches:u,perf_spawn_1_context-switches,0.0,count,0.0,ok
+spawn,1,cpu-migrations,cpu-migrations:u,perf_spawn_1_cpu-migrations,0.0,count,0.0,ok
+spawn,1,page-faults,page-faults:u,perf_spawn_1_page-faults,15825.0,count,50.88424437299035,ok
+spawn,2,cycles:u,cycles:u,perf_spawn_2_cycles,23169600133.0,count,74500321.9710611,ok
+spawn,2,instructions:u,instructions:u,perf_spawn_2_instructions,47948797885.0,count,154176198.98713827,ok
+spawn,2,cache-references:u,cache-references:u,perf_spawn_2_cache-references,14932438210.0,count,48014270.77170418,ok
+spawn,2,cache-misses:u,cache-misses:u,perf_spawn_2_cache-misses,65402132.0,count,210296.24437299036,ok
+spawn,2,task-clock,task-clock:u,perf_spawn_2_task-clock,13145604824.0,unlabeled perf units,42268825.80064309,ok
+spawn,2,context-switches,context-switches:u,perf_spawn_2_context-switches,0.0,count,0.0,ok
+spawn,2,cpu-migrations,cpu-migrations:u,perf_spawn_2_cpu-migrations,0.0,count,0.0,ok
+spawn,2,page-faults,page-faults:u,perf_spawn_2_page-faults,15833.0,count,50.90996784565916,ok
+spawn,4,cycles:u,cycles:u,perf_spawn_4_cycles,29592264311.0,count,95151975.27652733,ok
+spawn,4,instructions:u,instructions:u,perf_spawn_4_instructions,48025070084.0,count,154421447.21543407,ok
+spawn,4,cache-references:u,cache-references:u,perf_spawn_4_cache-references,14957946676.0,count,48096291.562700965,ok
+spawn,4,cache-misses:u,cache-misses:u,perf_spawn_4_cache-misses,69279403.0,count,222763.3536977492,ok
+spawn,4,task-clock,task-clock:u,perf_spawn_4_task-clock,16959772139.0,unlabeled perf units,54533029.38585209,ok
+spawn,4,context-switches,context-switches:u,perf_spawn_4_context-switches,0.0,count,0.0,ok
+spawn,4,cpu-migrations,cpu-migrations:u,perf_spawn_4_cpu-migrations,0.0,count,0.0,ok
+spawn,4,page-faults,page-faults:u,perf_spawn_4_page-faults,15849.0,count,50.961414790996784,ok
+spawn,8,cycles:u,cycles:u,perf_spawn_8_cycles,28090687182.0,count,90323752.99678457,ok
+spawn,8,instructions:u,instructions:u,perf_spawn_8_instructions,48177853522.0,count,154912712.28938907,ok
+spawn,8,cache-references:u,cache-references:u,perf_spawn_8_cache-references,15009684801.0,count,48262652.093247585,ok
+spawn,8,cache-misses:u,cache-misses:u,perf_spawn_8_cache-misses,67306490.0,count,216419.58199356913,ok
+spawn,8,task-clock,task-clock:u,perf_spawn_8_task-clock,17090548968.0,unlabeled perf units,54953533.65916399,ok
+spawn,8,context-switches,context-switches:u,perf_spawn_8_context-switches,0.0,count,0.0,ok
+spawn,8,cpu-migrations,cpu-migrations:u,perf_spawn_8_cpu-migrations,0.0,count,0.0,ok
+spawn,8,page-faults,page-faults:u,perf_spawn_8_page-faults,20854.0,count,67.05466237942122,ok
+pool,1,cycles:u,cycles:u,perf_pool_1_cycles,22788951359.0,count,73276370.92926045,ok
+pool,1,instructions:u,instructions:u,perf_pool_1_instructions,47908873514.0,count,154047824.80385852,ok
+pool,1,cache-references:u,cache-references:u,perf_pool_1_cache-references,14919014256.0,count,47971106.93247589,ok
+pool,1,cache-misses:u,cache-misses:u,perf_pool_1_cache-misses,65638706.0,count,211056.93247588424,ok
+pool,1,task-clock,task-clock:u,perf_pool_1_task-clock,12848885614.0,unlabeled perf units,41314744.73954984,ok
+pool,1,context-switches,context-switches:u,perf_pool_1_context-switches,0.0,count,0.0,ok
+pool,1,cpu-migrations,cpu-migrations:u,perf_pool_1_cpu-migrations,0.0,count,0.0,ok
+pool,1,page-faults,page-faults:u,perf_pool_1_page-faults,15826.0,count,50.88745980707395,ok
+pool,2,cycles:u,cycles:u,perf_pool_2_cycles,23117681266.0,count,74333380.27652733,ok
+pool,2,instructions:u,instructions:u,perf_pool_2_instructions,47945019560.0,count,154164050.03215435,ok
+pool,2,cache-references:u,cache-references:u,perf_pool_2_cache-references,14931184304.0,count,48010238.91961415,ok
+pool,2,cache-misses:u,cache-misses:u,perf_pool_2_cache-misses,64811327.0,count,208396.5498392283,ok
+pool,2,task-clock,task-clock:u,perf_pool_2_task-clock,13056127838.0,unlabeled perf units,41981118.45016077,ok
+pool,2,context-switches,context-switches:u,perf_pool_2_context-switches,0.0,count,0.0,ok
+pool,2,cpu-migrations,cpu-migrations:u,perf_pool_2_cpu-migrations,0.0,count,0.0,ok
+pool,2,page-faults,page-faults:u,perf_pool_2_page-faults,15834.0,count,50.91318327974277,ok
+pool,4,cycles:u,cycles:u,perf_pool_4_cycles,29658698023.0,count,95365588.49839228,ok
+pool,4,instructions:u,instructions:u,perf_pool_4_instructions,48017290560.0,count,154396432.66881028,ok
+pool,4,cache-references:u,cache-references:u,perf_pool_4_cache-references,14954564255.0,count,48085415.61093248,ok
+pool,4,cache-misses:u,cache-misses:u,perf_pool_4_cache-misses,68056128.0,count,218829.99356913182,ok
+pool,4,task-clock,task-clock:u,perf_pool_4_task-clock,17580519747.0,unlabeled perf units,56529002.40192926,ok
+pool,4,context-switches,context-switches:u,perf_pool_4_context-switches,0.0,count,0.0,ok
+pool,4,cpu-migrations,cpu-migrations:u,perf_pool_4_cpu-migrations,0.0,count,0.0,ok
+pool,4,page-faults,page-faults:u,perf_pool_4_page-faults,15849.0,count,50.961414790996784,ok
+pool,8,cycles:u,cycles:u,perf_pool_8_cycles,30264720365.0,count,97314213.39228296,ok
+pool,8,instructions:u,instructions:u,perf_pool_8_instructions,48161911042.0,count,154861450.29581994,ok
+pool,8,cache-references:u,cache-references:u,perf_pool_8_cache-references_retry1,15002986500.0,count,48241114.14790997,ok
+pool,8,cache-misses:u,cache-misses:u,perf_pool_8_cache-misses,68657603.0,count,220763.9967845659,ok
+pool,8,task-clock,task-clock:u,perf_pool_8_task-clock,16803328081.0,unlabeled perf units,54029993.82958199,ok
+pool,8,context-switches,context-switches:u,perf_pool_8_context-switches,0.0,count,0.0,ok
+pool,8,cpu-migrations,cpu-migrations:u,perf_pool_8_cpu-migrations,0.0,count,0.0,ok
+pool,8,page-faults,page-faults:u,perf_pool_8_page-faults,15877.0,count,51.051446945337624,ok
+rolling,1,cycles:u,cycles:u,perf_rolling_1_cycles,23751539656.0,count,76371510.14790997,ok
+rolling,1,instructions:u,instructions:u,perf_rolling_1_instructions,47896078364.0,count,154006682.84244373,ok
+rolling,1,cache-references:u,cache-references:u,perf_rolling_1_cache-references,14913438975.0,count,47953179.98392283,ok
+rolling,1,cache-misses:u,cache-misses:u,perf_rolling_1_cache-misses,76167720.0,count,244912.28295819936,ok
+rolling,1,task-clock,task-clock:u,perf_rolling_1_task-clock,13754165428.0,unlabeled perf units,44225612.308681674,ok
+rolling,1,context-switches,context-switches:u,perf_rolling_1_context-switches,0.0,count,0.0,ok
+rolling,1,cpu-migrations,cpu-migrations:u,perf_rolling_1_cpu-migrations,0.0,count,0.0,ok
+rolling,1,page-faults,page-faults:u,perf_rolling_1_page-faults,13801.0,count,44.37620578778135,ok
+rolling,2,cycles:u,cycles:u,perf_rolling_2_cycles,23210331539.0,count,74631291.1221865,ok
+rolling,2,instructions:u,instructions:u,perf_rolling_2_instructions,47932217947.0,count,154122887.28938907,ok
+rolling,2,cache-references:u,cache-references:u,perf_rolling_2_cache-references,14925569126.0,count,47992183.68488746,ok
+rolling,2,cache-misses:u,cache-misses:u,perf_rolling_2_cache-misses,84160458.0,count,270612.40514469455,ok
+rolling,2,task-clock,task-clock:u,perf_rolling_2_task-clock,13689341414.0,unlabeled perf units,44017174.964630224,ok
+rolling,2,context-switches,context-switches:u,perf_rolling_2_context-switches,0.0,count,0.0,ok
+rolling,2,cpu-migrations,cpu-migrations:u,perf_rolling_2_cpu-migrations,0.0,count,0.0,ok
+rolling,2,page-faults,page-faults:u,perf_rolling_2_page-faults,13804.0,count,44.38585209003215,ok
+rolling,4,cycles:u,cycles:u,perf_rolling_4_cycles,24045744548.0,count,77317506.585209,ok
+rolling,4,instructions:u,instructions:u,perf_rolling_4_instructions,48004446686.0,count,154355134.03858522,ok
+rolling,4,cache-references:u,cache-references:u,perf_rolling_4_cache-references,14949806316.0,count,48070116.77170418,ok
+rolling,4,cache-misses:u,cache-misses:u,perf_rolling_4_cache-misses,85301218.0,count,274280.44372990355,ok
+rolling,4,task-clock,task-clock:u,perf_rolling_4_task-clock,14014031964.0,unlabeled perf units,45061196.02572347,ok
+rolling,4,context-switches,context-switches:u,perf_rolling_4_context-switches,0.0,count,0.0,ok
+rolling,4,cpu-migrations,cpu-migrations:u,perf_rolling_4_cpu-migrations,0.0,count,0.0,ok
+rolling,4,page-faults,page-faults:u,perf_rolling_4_page-faults,13815.0,count,44.42122186495177,ok
+rolling,8,cycles:u,cycles:u,perf_rolling_8_cycles,24216155280.0,count,77865451.06109324,ok
+rolling,8,instructions:u,instructions:u,perf_rolling_8_instructions,48149042390.0,count,154820071.99356914,ok
+rolling,8,cache-references:u,cache-references:u,perf_rolling_8_cache-references,14997819039.0,count,48224498.517684884,ok
+rolling,8,cache-misses:u,cache-misses:u,perf_rolling_8_cache-misses,88001553.0,count,282963.19292604504,ok
+rolling,8,task-clock,task-clock:u,perf_rolling_8_task-clock,13916946355.0,unlabeled perf units,44749023.649517685,ok
+rolling,8,context-switches,context-switches:u,perf_rolling_8_context-switches,0.0,count,0.0,ok
+rolling,8,cpu-migrations,cpu-migrations:u,perf_rolling_8_cpu-migrations,0.0,count,0.0,ok
+rolling,8,page-faults,page-faults:u,perf_rolling_8_page-faults,13842.0,count,44.508038585209,ok
