@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grayscale and Sobel on the Raspberry Pi — Ben Harris</title>
+<style>
+* {box-sizing:border-box} body {margin:0;background:#edf0f1;color:#182028;font:12pt/1.37 Georgia,"Times New Roman",serif}
+main {max-width:8.5in;margin:24px auto} section {background:white;padding:.72in .82in;margin:0 0 18px}
+h1,h2,h3,thead,.byline,.caption {font-family:Arial,sans-serif} h1 {font-size:23pt;line-height:1.12;margin:7pt 0}
+h2 {font-size:17pt;margin:0 0 12pt} h3 {font-size:12.5pt;margin:14pt 0 3pt} p {margin:4pt 0 8pt}
+.byline,.caption {font-size:10pt;color:#3d4d57} .caption {margin:10pt 0 4pt;font-weight:bold} table {border-collapse:collapse;width:100%;font-size:10pt;margin-bottom:8pt}
+th,td {padding:4pt 5pt;border-bottom:1px solid #c6ced2;text-align:left;vertical-align:top} th {background:#e8edef}
+.data th:not(:first-child),.data td:not(:first-child) {text-align:right} .data td {font-variant-numeric:tabular-nums}
+.scene {display:flex;gap:8pt}.scene figure {flex:1;min-width:0;margin:0}.scene img {display:block;width:100%;height:auto}
+.scene figcaption {font:9pt Arial,sans-serif;margin-top:3pt}
+.scene figure:only-child {max-width:3.6in}
+code {font-size:.89em} .status {color:#415967} @page {size:letter;margin:.72in .82in}
+@media print {body,main {background:white;margin:0;max-width:none} section {margin:0;padding:0;break-after:page} section:last-child {break-after:auto}
+thead {display:table-header-group} tr,h3,.caption {break-inside:avoid} h3,.caption {break-after:avoid}}
+@media screen and (max-width:680px) {main {margin:0} section {padding:1.2rem} th,td {padding:3pt} table {font-size:9pt}}
+</style></head><body><main>
+<section>
+<p class="byline">CPE 4420 final project &nbsp; / &nbsp; Ben Harris, solo</p>
+<h1>Grayscale and Sobel on the Raspberry Pi</h1>
+<p><strong><!--headline-->Combined grayscale and Sobel FPS on the full 4K video is pending the sustained Pi run.<!--/headline--></strong></p>
+<p class="status"><!--status-->Pre-test draft. The code and experiment are prepared. Raspberry Pi results and the final recommendation are pending.<!--/status--></p>
+<p>This project asks two questions about the edge detector from Lab 6. How much time does it cost to start a new set of threads for every frame? Once the threads stay alive, does it help to keep only three grayscale rows per worker?</p>
+<p class="caption">Table 1. The four versions use the same pixel arithmetic.</p>
+<table><thead><tr><th>Version</th><th>Who does the work?</th><th>Grayscale storage</th></tr></thead><tbody>
+<tr><td>Reference</td><td>The calling thread</td><td>One complete image</td></tr>
+<tr><td>Spawn</td><td>New workers for each frame</td><td>One full band per worker</td></tr>
+<tr><td>Pool</td><td>The same workers across frames</td><td>One full band per worker</td></tr>
+<tr><td>Rolling</td><td>The same workers across frames</td><td>Three rows per active worker</td></tr>
+</tbody></table>
+<h3>Change 1. Keep the workers alive</h3>
+<p>Each worker owns a horizontal band of output rows. In the spawn version, the main thread starts workers and joins them for every frame. In the pool version, each worker waits for a new frame number. It finishes its band and signals completion before the caller can reuse the frame. I expect a shorter frame time if waking the workers costs less than creating and joining them. At 4K, the time spent processing pixels may make that difference small.</p>
+<h3>Change 2. Keep three rows per worker</h3>
+<p>Sobel needs the rows above, through and below each pixel. A rolling worker loads two grayscale rows, converts the third, and writes one output row. It recycles the oldest row’s buffer for the next input row. Neighboring workers still convert two overlapping input rows at a split. Each output row has exactly one writer.</p>
+<p>At 3840 × 2160 with four workers, the full bands hold 8,317,440 grayscale bytes in total. The rolling buffers hold 46,080 bytes. Those are storage sizes calculated from the design. The counter experiment asks whether the smaller buffers also reduce cache misses or time per frame.</p>
+</section>
+<section>
+<h2>Correctness and measurement method</h2>
+<p>The reference converts each pixel with <code>(54R + 183G + 19B + 128) &gt;&gt; 8</code>. It applies the horizontal and vertical 3 × 3 Sobel masks, adds the absolute values of the two gradients and caps the result at 255. All versions crop one pixel from each edge. A 3840 × 2160 input produces a 3838 × 2158 output.</p>
+<h3>Where a mistake would show up</h3>
+<p>One 3 × 5 example has solid rows that convert to gray values 0, 19, 54, 92 and 27. The three vertical gradients are 216, 292 and −108. Taking their absolute values and capping at 255 gives expected bytes of 216, 255 and 108. The verifier compares each version with those fixed bytes and their independently calculated checksum.</p>
+<p>The smallest test is a 3 × 3 image with one output pixel. With eight workers, seven bands are empty. A 3 × 13 input has a single output column, and a 31 × 19 input splits unevenly across four workers. The inputs include a color ramp that preserves small intensity differences, an isolated white pixel, deterministic noise and flat fields. Padded rows exercise the actual distance between input rows in memory.</p>
+<p>Each pipeline receives several different frames in succession, ending with black so a missed write can leave a visible stale edge. An independent small-image implementation evaluates both 3 × 3 masks directly. The real-video frame is compared with the sequential reference. The checks record a row-major 64-bit FNV-1a checksum, the number of unequal pixels and the largest difference. A failure also prints the first differing coordinates.</p>
+<p class="status"><!--correctness-->Correctness results, frame checksum and input identity are pending.<!--/correctness--></p>
+<h3>A fair timing comparison</h3>
+<p>The measurement script decodes one frame of the supplied Big Buck Bunny video at its original resolution and saves it losslessly. All versions use the same executable, optimization flags, frame and iteration count. Each timing process loads the frame, allocates buffers and processes one warm-up frame. The timed loop contains only repeated pipeline calls. The program hashes the final output once after timing.</p>
+<p>Each round visits all thirteen version and worker-count combinations in a reproducibly shuffled order. Each combination gets at least five separate timings. A trial must spend at least two seconds in the timed loop. The runner saves temperature and firmware status around each measured command. An observed current limit or a newly latched limit stops the collection.</p>
+<p class="status"><!--setup-->Pi model, software versions, common iteration count and observed thermal status are pending.<!--/setup--></p>
+</section>
+<section>
+<h2>Frame time and thread scaling</h2>
+<p>Table 2 uses the median of the independent runs. The minimum and maximum show how much the result changed across runs. Speedup is the sequential median divided by the configuration’s median. All times refer to grayscale plus Sobel on the fixed 4K frame.</p>
+<p class="caption">Table 2. Fixed-frame performance on the Pi</p>
+<table class="data"><thead><tr><th>Version</th><th>Threads</th><th>Median ms/frame</th><th>Min ms/frame</th><th>Max ms/frame</th><th>Speedup</th></tr></thead>
+<tbody><!--timings--><tr><td colspan="6">Pending five or more timing runs per configuration.</td></tr><!--/timings--></tbody></table>
+<p class="caption">Table 3. Effect of each change at the same worker count</p>
+<table class="data"><thead><tr><th>Workers</th><th>Spawn time / pool time</th><th>Pool time / rolling time</th></tr></thead>
+<tbody><!--changes--><tr><td colspan="3">Pending matched medians at 1, 2, 4 and 8 workers.</td></tr><!--/changes--></tbody></table>
+<p>A ratio above 1 means the change reduced median frame time. The one-worker comparison still includes the cost of handing a frame to another thread. Comparing four and eight workers shows what happens when the requested worker count grows past the four cores on this Pi.</p>
+<h3>Which change mattered most?</h3>
+<p class="status"><!--finding-->Pending timing and scaling results. Use both the change in the median and the spread of the runs to judge the size of the effect.<!--/finding--></p>
+</section>
+<section>
+<h2>Hardware counters and compiler evidence</h2>
+<p>Each counter gets a separate <code>perf stat</code> command. Counts cover the whole process, including image loading, one warm-up pass and the final checksum. Dividing by timed iterations gives an approximate per-frame count. Timing and counter runs are separate. Unsupported events are marked unavailable.</p>
+<p class="caption">Table 4. Counter comparison at four workers, per timed frame</p>
+<table class="data"><thead><tr><th>Event</th><th>Spawn</th><th>Pool</th><th>Rolling</th></tr></thead><tbody><!--counters--><tr><td colspan="4">Pending Pi counter output.</td></tr><!--/counters--></tbody></table>
+<p class="status"><!--cache-->Pending cache comparison. A smaller grayscale allocation is a prediction about working set. The measured misses and frame times show how much it mattered on this input.<!--/cache--></p>
+<h3>What happened when workers shared cores?</h3>
+<p>The collector attempts task-clock, context switches, CPU migrations and page faults. A scheduling counter marked <code>:u</code> has user-only scope. A zero there cannot establish that no scheduling occurred. Linux process accounting supplies a separate count of voluntary and involuntary switches around the timed loop.</p>
+<p class="status"><!--switches-->Process-wide switch counts for four and eight workers are pending.<!--/switches--></p>
+<h3>What did the compiler do to the pixel loops?</h3>
+<p class="status"><!--vector-->The Pi build will save GCC’s diagnostics for the inner grayscale and Sobel loops.<!--/vector--></p>
+<p>Interpret each message at its source line. For a vectorized loop, identify any run-time condition or scalar tail reported. For a missed loop, explain the specific obstacle GCC identifies. Different inlined copies can produce different messages.</p>
+</section>
+<section>
+<h2>Full-resolution Big Buck Bunny video</h2>
+<p>The sustained run starts at frame zero after warm-up and stops after five minutes of wall time or at the end of the video. End-to-end FPS includes decoding and processing. Kernel FPS uses only the time inside the grayscale and Sobel pipeline. Keeping up with the source’s 60 fps playback rate allows about 16.67 ms per frame for decoding and processing combined.</p>
+<p class="status"><!--video-->Pending the sustained run. Record the version, workers, frames, wall time, both FPS values and the stopping condition.<!--/video--></p>
+<p class="caption">Figure 1. The same scene in color and after edge detection</p>
+<div class="scene"><!--scene--><figure><img src="scene_frame_3600.jpg" alt="Rabbit beside a grassy burrow"><figcaption>Default input at 1:00. The edge images will come from the Pi.</figcaption></figure><!--/scene--></div>
+<p class="byline">Source frame and derived edge images from Big Buck Bunny, Blender Foundation (2008), Sunflower version by Janus B. Kristensen (2013). <a href="https://bbb3d.renderfarming.net/">Film credits</a> and <a href="https://creativecommons.org/licenses/by/3.0/">CC BY license</a>.</p>
+<h3>Recommendation and tradeoff</h3>
+<p class="status">Final interpretation pending. Choose the version and worker count using Tables 2–4 and the video run. Explain whether the measured gain justifies the extra coordination or buffer logic, and whether it sustains the source frame rate.</p>
+<p>I left explicit SIMD out of this project. Keeping the pixel operations the same makes it easier to tell whether thread reuse or row reuse changed performance. A SIMD implementation could be a separate experiment after choosing the worker and memory design.</p>
+<p class="byline">The design builds on Ben Harris’s CPE 4420 Labs 6 and 7 and the final project handout. AI assisted with the implementation, collection scripts and report draft.</p>
+</section>
+</main></body></html>
