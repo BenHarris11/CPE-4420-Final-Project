@@ -15,8 +15,6 @@ import subprocess
 import sys
 import time
 
-from reporting import write_report
-
 ROOT = Path(__file__).resolve().parent
 BIN = ROOT / "sobel"
 CONFIGS = [("reference", 1)] + [(version, n) for version in ("spawn", "pool", "rolling")
@@ -250,9 +248,8 @@ def measure(args):
     write_csv(out / "counters.csv", profile(raw, frame, iterations, expected))
     if digest(frame) != info["frame_sha256"] or digest(BIN) != info["binary_sha256"]:
         raise RuntimeError("Binary or saved frame changed during collection")
-    write_report(out)
     save_json(out / "measurement_complete.json", {"configurations": len(summary), "runs": len(trials)})
-    print(f"Finished fixed-frame measurements. See {out / 'report.html'}")
+    print(f"Finished fixed-frame measurements. See {out / 'summary.csv'}")
 
 
 def video(args):
@@ -285,7 +282,6 @@ def video(args):
     if record["wall_s"] < 300 and record["stop"] != "end_of_video":
         raise RuntimeError("Incomplete sustained run")
     save_json(folder / "result.json", record)
-    write_report(out, record, folder.name)
     print(f"{record['frames']} frames, {record['wall_s']:.2f} s, {record['end_to_end_fps']:.3f} FPS including decode")
 
 def resume_counters(args):
@@ -306,7 +302,6 @@ def resume_counters(args):
             raise RuntimeError("Incomplete or inconsistent timing trials")
     print("Resuming counters with the original binary and frame. New runs start at or below 65 C.", flush=True)
     write_csv(out/"counters.csv", profile(out/"raw", frame, info["iterations"], info["checksum"], resume=True))
-    write_report(out)
     save_json(out/"measurement_complete.json", dict(configurations=len(CONFIGS), runs=len(trials)))
 
 

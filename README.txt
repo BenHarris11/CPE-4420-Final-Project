@@ -1,8 +1,9 @@
 CPE 4420 final project | Ben Harris
 Grayscale and Sobel on the Raspberry Pi
 
-The December 3 Raspberry Pi measurements are in results/. Start with the
-final report PDF or its editable HTML companion at the top of this folder.
+The December 3 Raspberry Pi timing, counter, and correctness results are in
+results/. The raw-benchmark-logs.tar.gz archive contains the recorded commands
+and their output. Extract it from the repository root to restore their paths.
 For a fresh run, use the original 4K 60 fps Big Buck Bunny course video
 and choose a new output directory, such as results_repeat.
 
@@ -31,9 +32,9 @@ library. Build once for all four versions. The Makefile uses -O3 and pthreads.
 The first Python command saves frame 3600 (one minute in), runs correctness checks, writes
 two inspectable PNGs, sets one common iteration count, collects five timing
 runs per configuration, and attempts eight perf events separately for each.
-The included scene_frame_3600.jpg shows the rabbit outside its burrow. Fur,
-grass and rocks provide edges across the frame. The Pi decodes the full-size
-frame for comparisons and saves its own source.jpg preview alongside the PNGs.
+Frame 3600 shows the rabbit outside its burrow. Fur, grass and rocks provide
+edges across the frame. The Pi decodes the full-size frame and saves a color
+preview alongside the generated PNGs.
 It stops if outputs differ. It requires a new results directory so the raw
 evidence from an earlier run is preserved. Frame numbers start at zero.
 To set the count manually, append --iterations N. To change the selected
@@ -44,11 +45,11 @@ video for five minutes or through the last frame, whichever comes first.
 It uses the same source video and binary as the fixed-frame experiment.
 To compare a specific measured configuration on the video, run, for example:
 
-    python3 experiment.py video results --version rolling --threads 4
+    python3 experiment.py video results_repeat --version rolling --threads 4
 
 Each video run gets a new raw folder. Compare end-to-end FPS across selections
-if fixed-frame times are close. The generated report shows the most recent
-selected run. If the video was moved, append --source "/new/path/video.mp4".
+if fixed-frame times are close. The new video folder contains the result.json
+file. If the video was moved, append --source "/new/path/video.mp4".
 
 Perf and temperatures
 ---------------------
@@ -136,9 +137,6 @@ pipeline.hpp/.cpp     Both kernels, band ownership, thread startup and worker po
 main.cpp              Image, benchmark, original-resolution video and extract modes
 verify.cpp            Worked color-row example, padded inputs, mask oracle, pixel diagnostics
 experiment.py         Validation, fixed-frame timing, counters and sustained video run
-reporting.py          Fills report tables from a completed measurement directory
-Report_Draft.html     Editable printable report draft with pending evidence marked
-Demo_and_Reflection.txt  Demo cues and individual reflection prompts
 
 Files produced later
 --------------------
@@ -154,9 +152,3 @@ results/counters.csv        Counter values, units, values per timed frame and av
 results/raw/                Exact commands, stdout, stderr, thermal logs and pilot runs
 results/raw/vectorization.txt  GCC messages from the pipeline build
 results/video_*/            Sustained run commands, raw logs, FPS result and selected.png
-results/report.html         Report with evidence filled in from this experiment
-
-Open the HTML report in a browser. Print to PDF using Letter paper and turn
-off browser headers and footers. For final edits, copy report.html first:
-the next sustained video run regenerates it. Finish the recommendation from
-the Pi evidence and write the individual reflection in your own words.
